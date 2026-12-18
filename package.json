@@ -1,0 +1,8 @@
+{
+  "name": "our-memory-archive-v06",
+  "version": "0.6.0",
+  "private": true,
+  "description": "친구들과 공유하는 빈티지 기록서 (Node.js 내장 모듈만 사용)",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test tests/*.test.js" }
+}

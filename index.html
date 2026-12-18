@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#21140f" />
+<meta name="description" content="서로 다른 기기에서 친구들과 함께 쓰는 빈티지 스크랩북. 밝은 아이보리 책장과 색깔별 챕터가 담긴 우리들의 추억 백과사전." />
+<title>우리들의 기록서 — The Book of Us</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="bookGate" class="book-gate" aria-modal="true" role="dialog" aria-labelledby="gateTitle">
+  <div class="gate-stars" aria-hidden="true">✦ &nbsp; ❧ &nbsp; ✶ &nbsp; ❦ &nbsp; ✶ &nbsp; ❧ &nbsp; ✦</div>
+  <div class="gate-layout">
+    <div class="gate-illustration" aria-hidden="true"><div class="gate-stamp">THE BOOK OF US <small>EST. MMXXVI</small></div><div class="gate-book"><span>❧</span><strong>우리들의<br>기록서</strong><i>THE BOOK OF US</i><small>PRIVATE ARCHIVE · VOL. I</small></div><div class="gate-quote">“수많은 책 중에서, 우리가 함께 쓴 한 권.”</div></div>
+    <section class="gate-card">
+      <div class="gate-eyebrow">✥ &nbsp; PRIVATE MEMORY LIBRARY &nbsp; ✥</div>
+      <h1 id="gateTitle">어떤 기록서를<br><em>펼쳐볼까?</em></h1>
+      <p class="gate-description">친구들끼리 하나의 코드를 정해 각자의 추억 백과사전을 만들어요. 코드와 개인 비밀번호로 로그인하고, 초대 암호로 친구를 초대할 수 있어요.</p>
+      <div class="gate-tabs" role="tablist" aria-label="기록서 입장 방식">
+        <button id="enterTab" type="button" class="active" aria-selected="true">🔑 로그인</button>
+        <button id="joinTab" type="button" aria-selected="false">✉ 초대받아 참여</button>
+        <button id="createTab" type="button" aria-selected="false">＋ 새 책 만들기</button>
+      </div>
+      <form id="enterBookForm" class="gate-form">
+        <label for="enterCode">기록서 코드 (숫자 4~8자리)</label><input id="enterCode" type="text" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" placeholder="예: 3342" required>
+        <label for="loginName">내 닉네임</label><input id="loginName" maxlength="18" autocomplete="username" placeholder="가입할 때 정한 이름" required>
+        <label for="loginPassword">개인 비밀번호</label><input id="loginPassword" type="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="8글자 이상" required>
+        <button type="submit" class="gate-main-button gate-full-button">책 열기 →</button>
+        <p class="gate-help">전에 가입한 친구는 코드·닉네임·비밀번호로 다시 입장할 수 있어요.</p>
+      </form>
+      <form id="joinBookForm" class="gate-form hidden">
+        <label for="joinCode">친구가 알려준 기록서 코드</label><input id="joinCode" type="text" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" placeholder="예: 3342" required>
+        <label for="joinSecret">초대 암호 (긴 영문/숫자)</label><input id="joinSecret" type="text" maxlength="100" autocomplete="off" placeholder="친구에게 받은 초대 암호" required>
+        <label for="joinName">내 닉네임</label><input id="joinName" maxlength="18" placeholder="친구들과 구분되는 이름" required>
+        <label for="joinPassword">내가 사용할 비밀번호 (8글자 이상)</label><input id="joinPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <button type="submit" class="gate-main-button gate-full-button">✉ 이 기록서에 합류하기</button>
+        <p class="gate-help">처음 한 번만 초대 암호가 필요해요. 다음부터는 로그인 탭을 이용하세요.</p>
+      </form>
+      <form id="createBookForm" class="gate-form hidden">
+        <label for="newBookTitle">우리들의 책 이름</label><input id="newBookTitle" maxlength="36" value="우리들의 기록서" required>
+        <label for="newBookOwner">나의 닉네임</label><input id="newBookOwner" maxlength="18" placeholder="나의 이름 또는 별명" required>
+        <label for="createPassword">내 개인 비밀번호 (8글자 이상)</label><input id="createPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <label for="newBookCode">새 기록서 코드 (숫자 4~8자리)</label><div class="gate-code-row"><input id="newBookCode" type="text" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" placeholder="예: 7281" required><button id="randomCode" type="button" class="gate-outline-button">랜덤 코드</button></div>
+        <button type="submit" class="gate-main-button gate-full-button">✦ 새 기록서 만들기</button>
+      </form>
+      <p id="gateError" class="gate-error" aria-live="polite"></p>
+
+      <div class="gate-warning">🔒 온라인 서버에 연결된 버전이에요. 다른 기기에서도 <b>같은 서버 주소</b>로 접속하면 공유할 수 있어요. 4자리 코드는 비밀 암호가 아니므로 초대 암호와 개인 비밀번호를 함께 사용해요.</div>
+    </section>
+  </div>
+</div>
+<div class="application">
+  <aside class="rail" aria-label="메뉴">
+    <div class="rail-emblem">✦</div>
+    <div class="rail-heading"><small>THE BOOK OF US</small><strong>우리들의<br>기록서</strong><span>— VOL. 0.6 —</span></div>
+    <nav id="nav">
+      <button class="nav-item active" data-view="cover"><span class="nav-icon">⌂</span> 표지 <small>01</small></button>
+      <button class="nav-item" data-view="contents"><span class="nav-icon">☷</span> 목차 <small>02</small></button>
+      <button class="nav-item" data-view="book"><span class="nav-icon">▣</span> 책장 펼치기 <small>03</small></button>
+      <button class="nav-item" data-view="archive"><span class="nav-icon">✧</span> 추억 보관소 <small>04</small></button>
+      <button class="nav-item" data-view="gallery"><span class="nav-icon">▧</span> 사진 아카이브 <small>05</small></button>
+      <button class="nav-item" data-view="members"><span class="nav-icon">♧</span> 함께하는 친구 <small>06</small></button>
+    </nav>
+    <div class="rail-seal">❦</div>
+    <div class="rail-bottom"><div class="collection-tag">COLLECTION <span id="volumeCount">VOLUME I</span></div><p>우리들의 순간을<br>영원히 기록하는 곳.</p><div class="rail-buttons"><button id="exportBtn" title="백업 파일 내려받기">↓ 백업</button><button id="importBtn" title="백업 파일 불러오기">↑ 복원</button></div><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb"><span>THE MEMORY ENCYCLOPEDIA</span><i>✦</i><b id="currentViewName">책의 표지</b></div><div class="top-actions"><span class="local-badge" title="친구들과 같은 서버에 기록이 동기화됩니다">● 온라인 동기화</span><button type="button" id="inviteFriendsBtn" class="switch-book-btn" title="친구 초대">✉ 친구 초대</button><button type="button" id="refreshBookBtn" class="switch-book-btn" title="최신 기록서 새로고침">↻ 새로고침</button><button type="button" id="switchBookBtn" class="switch-book-btn" title="다른 기록서 코드 입력">📖 <span id="bookCodeBadge">코드 ----</span> · 전환</button><label class="member-label" for="memberSelect">현재 작성자</label><select id="memberSelect"></select></div></header>
+    <div class="workspace">
+      <section id="view-cover" class="view active cover-view">
+        <div class="page-eyebrow">A COLLECTION OF UNFORGETTABLE DAYS <span>✧</span> 제1권</div>
+        <h1 class="page-h1">함께한 순간들이 모여 <em>한 권의 책이 된다.</em></h1>
+        <p class="page-lead">오래된 가죽 표지를 열면, 알록달록한 추억과 밝은 종이가 펼쳐져요.</p>
+        <div class="cover-stage">
+          <div class="desk-ornament desk-left">✉</div><div class="desk-ornament desk-right">❦</div>
+          <button class="antique-cover" id="openBook" aria-label="책 열기">
+            <span class="cover-corners">❧</span><span class="cover-small">AN ANTHOLOGY OF OUR MEMORIES</span><span class="cover-ornament">❦</span>
+            <strong id="liveCoverTitle">우리들의<br>기록서</strong><span class="cover-divider">━━━━ ✦ ━━━━</span><span id="liveCoverSubtitle" class="cover-subtitle">The Book of Us</span>
+            <span class="cover-illustration">♜</span><span class="cover-bottom">EST. MMXXVI <i>✦</i> VOLUME I</span><span class="cover-corner c1">❧</span><span class="cover-corner c2">❧</span><span class="cover-corner c3">❧</span><span class="cover-corner c4">❧</span><span class="cover-clasp">✥</span>
+          </button>
+          <div class="cover-page-edge" aria-hidden="true"></div>
+        </div>
+        <div class="centered-actions"><button class="btn btn-gold" id="openBookBottom">✦ &nbsp; 책 펼쳐보기</button><button class="btn btn-outline" data-view="contents">목차 살펴보기 &nbsp; →</button></div>
+        <div class="volume-growth"><span class="growth-icon">◈</span><div><strong>우리가 함께 채운 책의 두께</strong><small>기억 한 개마다 두 페이지씩 차곡차곡 쌓여요.</small></div><div class="growth-visual" id="growthVisual" aria-hidden="true"></div><b id="pageCount">8 PAGES</b></div>
+        <div class="cover-stats"><div><strong id="statMemory">0</strong><span>기록된 추억</span></div><span>✧</span><div><strong id="statPhoto">0</strong><span>간직한 사진</span></div><span>✧</span><div><strong id="statMember">0</strong><span>함께한 친구</span></div></div>
+      </section>
+      <section id="view-contents" class="view"><div class="section-top"><div class="page-eyebrow">CONTENTS & CHAPTERS</div><h1 class="page-h1">우리들의 <em>목차</em></h1><p class="page-lead">기록을 주제별로 모아두었어. 펼쳐 보고 싶은 이야기를 골라봐.</p></div><div class="contents-paper"><div class="corner-filigree">❧</div><div class="paper-head"><span>INDEX</span><strong>목 차</strong><span>VOLUME I.</span></div><div class="ornamental-line">✦</div><div id="chapterList" class="chapter-list"></div><div class="chapter-bottom">✧ &nbsp; every page holds a little piece of us &nbsp; ✧</div></div></section>
+      <section id="view-book" class="view book-view"><div class="section-top book-heading"><div><div class="page-eyebrow">A SCRAPBOOK OF OUR LIVES</div><h1 class="page-h1">기억의 <em>책장</em></h1><p class="page-lead">추억 하나마다 두 페이지가 생겨. 사진과 장식을 마음껏 붙여봐.</p></div><button class="btn btn-gold" id="addMemoryBtn">＋ 새 추억 추가</button></div>
+        <div class="book-topbar"><div class="book-nav"><button class="page-circle" id="prevMemory" aria-label="이전 추억">‹</button><span id="memoryPosition">첫 번째 이야기</span><button class="page-circle" id="nextMemory" aria-label="다음 추억">›</button></div><div class="book-top-end"><button class="mini-btn" id="readingMode" aria-pressed="false" title="책장 글씨를 키우거나 원래대로 되돌리기">가독성 확대</button><span id="saveStatus" class="save-status">✦ 자동 저장</span><button class="mini-btn" id="editMemoryBtn">✎ 이야기 수정</button><button class="mini-btn danger-text" id="deleteMemoryBtn">삭제</button></div></div>
+        <div class="book-and-tools"><div class="book-column"><nav id="chapterBookmarks" class="chapter-bookmarks" aria-label="챕터 책갈피"></nav><div id="bigBook" class="big-book"><div class="edge edge-top"></div><div class="edge edge-bottom"></div><div class="spread" id="spread">
+          <article class="folio folio-left"><div class="folio-corner">❦</div><div class="folio-header"><span id="bookChapter">CHAPTER I</span><span>THE BOOK OF US</span></div><div class="folio-rule"></div><div class="folio-inner"><div class="folio-kicker" id="bookCategory">OUR MEMORIES · MMXXVI</div><h2 id="bookMemoryTitle">기억 속의 하루</h2><div class="memory-meta" id="bookMeta"></div><div class="journal-ornament">✦ &nbsp; ✧ &nbsp; ✦</div><p class="journal-text" id="bookStory"></p><div class="written-by" id="bookAuthor"></div></div><div class="folio-footer"><span>❧ &nbsp; every moment matters</span><b id="leftPageNum">— 01 —</b></div></article>
+          <div class="book-spine" aria-hidden="true"></div>
+          <article class="folio folio-right"><div class="folio-header"><span>PERSONAL SCRAPBOOK</span><span>❦</span></div><div class="folio-rule"></div><div class="board-head"><span>사진과 조각난 기억들</span><small>✧ 장식을 클릭해서 편집 · 드래그해서 이동</small></div><div id="scrapBoard" class="scrap-board"></div><div class="folio-footer"><span>pressed flowers & photographs</span><b id="rightPageNum">— 02 —</b></div></article>
+          <div class="flip-leaf" id="flipLeaf" aria-hidden="true"></div>
+        </div></div><div class="book-depth"><span id="bookDepthInfo">8 pages collected</span><span class="book-depth-stack" id="bookDepthStack" aria-hidden="true"></span><span>✦ &nbsp; 시간이 쌓여 한 권의 책으로</span></div><div class="book-under"><button id="prevMemoryBottom">← 이전 기록</button><span>✧ &nbsp; OUR LITTLE FOREVER &nbsp; ✧</span><button id="nextMemoryBottom">다음 기록 →</button></div></div>
+        <aside class="tools-panel"><div class="tools-heading"><span>✂</span><div><strong>추억 꾸미기 상자</strong><small>SCRAPBOOK ATELIER</small></div></div><div class="tool-block"><h3>01. 사진 붙이기 <span>PHOTOS</span></h3><button id="attachPhotos" class="tool-primary">▧ &nbsp; 사진 선택해서 붙이기</button><button id="chooseArchivedPhoto" class="tool-secondary">사진 아카이브에서 가져오기</button><input type="file" accept="image/*" multiple id="memoryPhotoInput" hidden><p class="tool-caption">사진은 이 기기에 작게 압축해 저장돼.</p></div><div class="tool-block"><h3>02. 오래된 장식 <span>ORNAMENTS</span></h3><div id="stickerTray" class="sticker-tray"></div></div><div class="tool-block"><h3>03. 손글씨 쪽지 <span>MEMO</span></h3><textarea id="noteDraft" rows="2" maxlength="260" placeholder="그날의 작은 이야기를 적어봐…"></textarea><button id="addNoteBtn" class="tool-secondary">✉ &nbsp; 메모지 붙이기</button></div><div id="selectedControls" class="tool-block selected-controls hidden"><h3>04. 선택한 장식 <span>EDIT</span></h3><div class="edit-controls"><button data-item="smaller">− 작게</button><button data-item="larger">＋ 크게</button><button data-item="rotateL">↶ 회전</button><button data-item="rotateR">↷ 회전</button><button data-item="edit">✎ 내용</button><button data-item="front">⇧ 앞으로</button><button data-item="remove" class="delete-btn">✕ 삭제</button></div></div><div class="tool-hint">✧ 친구가 적은 메모는 서로 다른 종이색으로 표시돼요.<br>✧ 사진은 더블클릭하면 캡션을, 메모는 더블클릭하면 내용을 고칠 수 있어.</div></aside></div>
+      </section>
+      <section id="view-archive" class="view"><div class="section-top"><div class="page-eyebrow">THE MEMORY COLLECTION</div><h1 class="page-h1">추억 <em>보관소</em></h1><p class="page-lead">작은 이야기들이 쌓여 우리만의 역사가 되었어.</p></div><div class="archive-toolbar"><input id="searchMemories" type="search" placeholder="⌕  제목, 장소, 내용 검색…"><select id="chapterFilter"></select><button id="archiveNew" class="btn btn-gold">＋ 추억 추가</button></div><div id="archiveGrid" class="archive-grid"></div></section>
+      <section id="view-gallery" class="view"><div class="section-top gallery-heading"><div><div class="page-eyebrow">A CABINET OF PHOTOGRAPHS</div><h1 class="page-h1">사진 <em>아카이브</em></h1><p class="page-lead">추억에 붙인 사진과 보관함에 올린 사진을 모두 만날 수 있어.</p></div><button id="galleryUploadBtn" class="btn btn-gold">＋ 사진 넣기</button><input id="galleryFileInput" accept="image/*" multiple type="file" hidden></div><div class="gallery-filter"><span>분류 보기</span><div id="galleryTabs"></div></div><div id="galleryGrid" class="gallery-grid"></div></section>
+      <section id="view-members" class="view"><div class="section-top"><div class="page-eyebrow">THE KEEPERS OF OUR STORIES</div><h1 class="page-h1">기록을 남기는 <em>우리들</em></h1><p class="page-lead">각자의 이름으로 같은 책에 추억을 남기는 친구들이야.</p></div><div class="member-grid"><div class="panel-paper"><h2>✦ &nbsp; 우리들의 멤버</h2><div id="memberCards" class="member-cards"></div><form id="addMemberForm" class="add-member-form hidden"><input id="newMemberName" maxlength="18" required placeholder="새 친구의 이름"><button class="btn btn-gold" type="submit">＋ 친구 추가</button></form><p class="privacy-callout">친구들은 <strong>코드 + 초대 암호</strong>로 가입하고, 이후 본인 비밀번호로 입장해요. 새 친구는 위쪽 <b>친구 초대</b> 버튼에서 안내해 주세요.</p></div><div class="panel-paper"><h2>❦ &nbsp; 우리들의 책 표지</h2><label class="form-label">표지 제목<input id="coverTitleEdit" maxlength="36" placeholder="우리들의 기록서"></label><label class="form-label">표지 부제<input id="coverSubEdit" maxlength="60" placeholder="The Book of Us"></label><label class="form-label">가죽 색상</label><div id="coverColorPicker" class="cover-colors"><button data-leather="wine">버건디</button><button data-leather="forest">딥그린</button><button data-leather="midnight">검정</button><button data-leather="cocoa">브라운</button></div><div class="paper-settings"><label class="form-label">책장 종이 색상</label><div id="paperThemePicker" class="paper-swatches"><button type="button" data-paper="ivory" class="active"><span style="background:#f9f4ea"></span>밝은 아이보리</button><button type="button" data-paper="cream"><span style="background:#f2e6c8"></span>크림</button><button type="button" data-paper="sage"><span style="background:#e8f0e6"></span>연한 세이지</button></div><p class="theme-explain">표지는 빈티지하게, 책장은 밝게. 사진은 원래 색감을 유지해요.</p></div><div class="settings-foot">✧ &nbsp; 기록은 서버에 저장돼. 중요한 추억은 정기적으로 JSON 백업해 줘.</div></div></div></section>
+    </div>
+    <footer class="app-footer">❦ &nbsp; CHERISH THE LITTLE MOMENTS &nbsp; • &nbsp; THE BOOK OF US &nbsp; ❦</footer>
+  </main>
+</div>
+<div id="dialogBackdrop" class="dialog-backdrop hidden"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><strong id="dialogTitle">기록 편집</strong><button id="dialogClose" aria-label="닫기">✕</button></div><div id="dialogBody"></div></section></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
