@@ -152,4 +152,18 @@ const server=http.createServer(async(req,res)=>{
   catch(e){if((e.status||500)>=500)console.error(e);if(!res.headersSent)send(res,e.status||500,{error:e.status?e.message:'서버에서 문제가 발생했어.'});else res.end()}
 });
 server.on('error',e=>{if(e.code==='EADDRINUSE'){console.error(`❌ ${PORT} 포트가 이미 사용 중이야. 다른 PORT를 지정해 줘.`)}else console.error(e);process.exit(1)});
-pool.query('SELECT data FROM public.archive_meta WHERE id=1').then(r=>{if(!r.rows.length)throw Error('Run setup.sql first');server.listen(PORT,'0.0.0.0',()=>console.log('Archive v0.7: PostgreSQL connected'));}).catch(e=>{console.error('Database startup failed:',e.code||e.message);process.exit(1)});
+pool.query('SELECT data FROM public.archive_meta WHERE id=1')
+  .then(r => {
+    if (!r.rows.length) throw new Error('Run setup.sql first');
+    server.listen(PORT, '0.0.0.0', () => {
+      console.log('Database connected successfully');
+      console.log('Server running on port ' + PORT);
+    });
+  })
+  .catch(e => {
+    console.error('Database startup failed');
+    console.error('Error code:', e.code || 'UNKNOWN');
+    console.error('Error message:', String(e.message || '')
+      .replace(/postgres(?:ql)?:\/\/[^\s]+/gi, '[REDACTED]'));
+    process.exit(1);
+  });
