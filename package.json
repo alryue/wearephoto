@@ -1,0 +1,1 @@
+{"name":"our-memory-archive","version":"0.7.0","private":true,"scripts":{"start":"node server.js","migrate":"node migrate.js"},"engines":{"node":">=20"},"dependencies":{"pg":"^8.16.0"}}
